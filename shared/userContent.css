@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MIT. Shared Firefox UI rules; render via install.py. */
-/* Match common network failures explicitly; keep security warnings unthemed. */
+/* Match certificate and common network errors explicitly, not all interstitials. */
 @-moz-document url-prefix("about:preferences"),
                url-prefix("about:settings"),
                url-prefix("about:addons"),
@@ -15,6 +15,7 @@
                url("about:privatebrowsing"),
                url("about:home"),
                url("about:newtab"),
+               url-prefix("about:certerror?e=nssBadCert&"),
                url-prefix("about:neterror?e=httpErrorPage&"),
                url-prefix("about:neterror?e=serverError&"),
                url-prefix("about:neterror?e=dnsNotFound&"),
