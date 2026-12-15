@@ -72,6 +72,7 @@ Use `uninstall` for a managed installation. It removes the managed styles and im
 
 - The themes were checked on Firefox 161.0.1 on Linux with the standard Firefox theme active. CI runs installer tests on Linux and Windows; the browser UI has not been visually checked on Windows.
 - Firefox does not officially support [`userChrome.css` or `userContent.css`](https://support.mozilla.org/en-US/kb/firefox-advanced-customization-and-configuration). Some browser elements can change between releases. OS-drawn menus and window borders, built-in artwork, and chosen wallpapers may keep their original appearance. Forced-colors and high-contrast settings take precedence.
+- The profile picker opened from a running Firefox window uses the current profile's theme. The picker shown at startup keeps Firefox's default colors because no profile stylesheet has been loaded yet.
 - Nothing changed? Check the actual profile and stylesheet preference and make sure Firefox completely exited. On Windows Store builds, `about:profiles` → **Root Directory** can help locate the profile.
 - When reporting an issue, include the Firefox version, OS, theme ID, and affected page or UI element. Crop any private information from screenshots. Never share your profile folder.
 

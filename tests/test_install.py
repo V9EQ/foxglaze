@@ -138,7 +138,8 @@ class InstallerTests(unittest.TestCase):
             linear = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
             return sum(channel * weight for channel, weight in zip(linear, (0.2126, 0.7152, 0.0722)))
 
-        pairs = [("text", "canvas"), ("text", "panel"), ("muted", "panel"), ("link", "panel"),
+        pairs = [("text", "canvas"), ("text", "panel"), ("text", "hover"), ("text", "active"),
+                 ("muted", "panel"), ("link", "panel"),
                  ("on-accent", "accent"), ("on-accent", "accent-hover"), ("on-accent", "accent-active")]
         for theme, path in self.themes.items():
             palette = dict(re.findall(r"--fx-([a-z-]+): #([0-9a-fA-F]{6});", path.read_text(encoding="utf-8")))
