@@ -273,6 +273,13 @@
       color: var(--fx-text) !important;
     }
 
+    /* The Help and Report device-migration card uses the vibrant promo tokens. */
+    #appMenu-nova-switch-device-promo {
+      --promo-background-color-vibrant: var(--fx-info) !important;
+      --promo-message-text-color-vibrant: var(--fx-text) !important;
+      --promo-border-color-vibrant: var(--fx-divider) !important;
+    }
+
     /* XUL context menus declare their own colors rather than inheriting them. */
     menupopup {
       --panel-background-color: var(--fx-field) !important;
