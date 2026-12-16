@@ -31,6 +31,9 @@
                url-prefix("about:neterror?e=proxyConnectFailure&"),
                url-prefix("about:neterror?e=proxyResolveFailure&"),
                url("chrome://browser/content/blanktab.html"),
+               url("chrome://pippki/content/certManager.xhtml"),
+               url("chrome://mozapps/content/preferences/changemp.xhtml"),
+               url("chrome://mozapps/content/preferences/removemp.xhtml"),
                url-prefix("chrome://browser/content/preferences/"),
                url-prefix("chrome://mozapps/content/extensions/") {
   @media (forced-colors: none) and (prefers-contrast: no-preference) {
@@ -121,6 +124,20 @@
     ::selection {
       background-color: var(--fx-accent) !important;
       color: var(--fx-on-accent) !important;
+    }
+  }
+}
+
+/* These Settings subdialogs paint their own surfaces in a separate document. */
+@-moz-document url("chrome://pippki/content/certManager.xhtml"),
+               url("chrome://mozapps/content/preferences/changemp.xhtml"),
+               url("chrome://mozapps/content/preferences/removemp.xhtml") {
+  @media (forced-colors: none) and (prefers-contrast: no-preference) {
+    :root {
+      --dialog-background-color: var(--fx-panel) !important;
+      --dialog-border-color: var(--fx-divider) !important;
+      --button-text-color-hover: var(--fx-text) !important;
+      --button-text-color-active: var(--fx-text) !important;
     }
   }
 }

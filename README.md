@@ -70,7 +70,7 @@ Use `uninstall` for a managed installation. It removes the managed styles and im
 
 ## Compatibility and troubleshooting
 
-- The themes were checked on Firefox 161.0.1 on Linux with the standard Firefox theme active. CI runs installer tests on Linux and Windows; the browser UI has not been visually checked on Windows.
+- The themes were checked on Firefox 161.0.1 and 162.0 on Linux with the standard Firefox theme active. CI runs installer tests on Linux and Windows; the browser UI has not been visually checked on Windows.
 - Firefox does not officially support [`userChrome.css` or `userContent.css`](https://support.mozilla.org/en-US/kb/firefox-advanced-customization-and-configuration). Some browser elements can change between releases. OS-drawn menus and window borders, built-in artwork, and chosen wallpapers may keep their original appearance. Forced-colors and high-contrast settings take precedence.
 - The profile picker opened from a running Firefox window uses the current profile's theme. The picker shown at startup keeps Firefox's default colors because no profile stylesheet has been loaded yet.
 - Nothing changed? Check the actual profile and stylesheet preference and make sure Firefox completely exited. On Windows Store builds, `about:profiles` → **Root Directory** can help locate the profile.
@@ -80,7 +80,7 @@ Use `uninstall` for a managed installation. It removes the managed styles and im
 
 Copy [`themes/arc-dark/palette.css`](themes/arc-dark/palette.css) to `themes/<your-theme-id>/palette.css`. Keep the `:root` rule and its custom property names; use six-digit hex values for colors. Theme IDs use lowercase letters, digits, and hyphens. The installer picks up the folder automatically and embeds its palette in the shared UI and page styles in [`shared/`](shared/).
 
-Run `python -m unittest discover -s tests -v`. When changing the shared CSS, also check the tabs, address bar, app menu, settings, and an unthemed web page. Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
+Run `python -m unittest discover -s tests -v`. When changing the shared CSS, check the tabs, address bar, app menu, settings, and an unthemed web page. Also spot-check Print (`Ctrl+P`), Library (`Ctrl+Shift+O`), Clear History (`Ctrl+Shift+Del`, then cancel), Firefox View (`about:firefoxview`), and the Picture-in-Picture settings overlay with a light and a dark palette. Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
 
 ## Credits and license
 

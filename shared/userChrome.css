@@ -5,6 +5,7 @@
                url("chrome://global/content/print.html"),
                url("chrome://global/content/pictureinpicture/player.xhtml"),
                url("chrome://browser/content/sanitize_v2.xhtml"),
+               url("chrome://browser/content/migration/migration-dialog-window.html"),
                url("chrome://browser/content/places/places.xhtml"),
                url("chrome://browser/content/places/bookmarkProperties.xhtml"),
                url("about:profilemanager"),
@@ -64,15 +65,18 @@
   }
 }
 
-/* Style the print controls, not the printed page. Keep destructive buttons red. */
+/* Style dialog controls, not the printed page or destructive warnings. */
 @-moz-document url("chrome://global/content/print.html"),
-               url("chrome://browser/content/sanitize_v2.xhtml") {
+               url("chrome://browser/content/sanitize_v2.xhtml"),
+               url("chrome://browser/content/migration/migration-dialog-window.html") {
   @media (forced-colors: none) and (prefers-contrast: no-preference) {
     :root {
       background-color: var(--fx-canvas) !important;
       --background-color-canvas: var(--fx-canvas) !important;
       --border-color: var(--fx-divider) !important;
       --button-background-color: var(--fx-field) !important;
+      --button-background-color-primary-disabled: var(--fx-hover) !important;
+      --button-text-color-primary-disabled: var(--fx-muted) !important;
       --button-text-color-hover: var(--fx-text) !important;
       --button-text-color-active: var(--fx-text) !important;
     }
