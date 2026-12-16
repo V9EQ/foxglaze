@@ -14,6 +14,7 @@
                url-prefix("about:memory"),
                url("about:privatebrowsing"),
                url("about:firefoxview"),
+               url("about:pdf"),
                url("about:newprofile"),
                url("about:editprofile"),
                url("about:deleteprofile"),
@@ -124,6 +125,54 @@
     ::selection {
       background-color: var(--fx-accent) !important;
       color: var(--fx-on-accent) !important;
+    }
+  }
+}
+
+/* A built-in PDF viewer keeps the file's URL, not its resource URL.
+   Match the packaged viewer markup, not arbitrary .pdf URLs or sites. */
+@media screen and (forced-colors: none) and (prefers-contrast: no-preference) {
+  @scope (:root[mozdisallowselectionprint]:has(> head > link[rel="stylesheet"][href="resource://pdf.js/web/viewer.css"])) {
+    /* THEME_PALETTE :scope */
+    :scope {
+      color-scheme: var(--fx-scheme) !important;
+      --body-bg-color: var(--fx-canvas) !important;
+      --main-color: var(--fx-text) !important;
+      --text-color: var(--fx-text) !important;
+      --text-color-deemphasized: var(--fx-muted) !important;
+      --background-color-canvas: var(--fx-canvas) !important;
+      --background-color-box: var(--fx-panel) !important;
+      --background-color-box-info: var(--fx-field) !important;
+      --background-color-information: var(--fx-info) !important;
+      --border-color: var(--fx-divider) !important;
+      --border-color-deemphasized: var(--fx-divider) !important;
+      --border-color-interactive: var(--fx-control-border) !important;
+      --color-accent-primary: var(--fx-accent) !important;
+      --color-accent-primary-hover: var(--fx-accent-hover) !important;
+      --color-accent-primary-active: var(--fx-accent-active) !important;
+      --focus-outline-color: var(--fx-focus) !important;
+      --link-color: var(--fx-link) !important;
+
+      --toolbar-background-color: var(--fx-panel) !important;
+      --toolbar-bg-color: var(--fx-panel) !important;
+      --sidebar-toolbar-bg-color: var(--fx-panel) !important;
+      --sidebar-narrow-bg-color: var(--fx-canvas) !important;
+      --toolbar-border-color: var(--fx-divider) !important;
+      --toolbarbutton-icon-fill: var(--fx-text) !important;
+      --toolbar-icon-bg-color: var(--fx-text) !important;
+      --toolbar-icon-hover-bg-color: var(--fx-text) !important;
+      --toolbarbutton-background-color-hover: var(--fx-hover) !important;
+      --toolbarbutton-background-color-active: var(--fx-active) !important;
+      --doorhanger-bg-color: var(--fx-panel) !important;
+      --button-background-color: var(--fx-field) !important;
+      --button-background-color-hover: var(--fx-hover) !important;
+      --button-background-color-active: var(--fx-active) !important;
+      --button-background-color-primary-disabled: var(--fx-hover) !important;
+      --button-text-color: var(--fx-text) !important;
+      --button-text-color-hover: var(--fx-text) !important;
+      --button-text-color-active: var(--fx-text) !important;
+      --button-text-color-primary: var(--fx-on-accent) !important;
+      --button-text-color-primary-disabled: var(--fx-muted) !important;
     }
   }
 }

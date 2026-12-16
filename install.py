@@ -19,6 +19,7 @@ STYLESHEETS = {
     "userChrome.css": ("fx-theme-chrome.css", "arc-dark-firefox-chrome.css", b"/* Arc Dark for the Firefox toolbar"),
 }
 PALETTE_SLOT = b"    /* THEME_PALETTE */"
+SCOPED_PALETTE_SLOT = b"    /* THEME_PALETTE :scope */"
 EXPORT_HEADER = b"/* Firefox Theme Installer: exported theme "
 OWNER = b"/* firefox-theme-installer: managed by install.py */\n"
 LEGACY_OWNER = b"/* arc-dark-firefox: managed by install.py */"
@@ -74,6 +75,13 @@ def render_theme(theme: str, themes: dict[str, Path]) -> dict[str, bytes]:
         template = (ROOT / "shared" / entry).read_bytes()
         if template.count(PALETTE_SLOT) != 1:
             raise ValueError(f"Expected one palette slot in shared/{entry}.")
+        if entry == "userContent.css":
+            if template.count(SCOPED_PALETTE_SLOT) != 1:
+                raise ValueError(f"Expected one scoped palette slot in shared/{entry}.")
+            scoped, count = re.subn(rb"(?m)^    :root(?=\s*\{)", b"    :scope", palette)
+            if count != 1:
+                raise ValueError(f"Expected one :root rule in the {theme} palette.")
+            template = template.replace(SCOPED_PALETTE_SLOT, scoped)
         styles[entry] = header + template.replace(PALETTE_SLOT, palette)
     return styles
 

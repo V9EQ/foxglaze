@@ -116,10 +116,18 @@ class InstallerTests(unittest.TestCase):
             self.assertEqual((output / entry).read_bytes(), css)
             self.assertIn(b"--fx-scheme: dark", css)
             self.assertNotIn(install.PALETTE_SLOT, css)
+            self.assertNotIn(install.SCOPED_PALETTE_SLOT, css)
             self.assertNotIn(b"@import", css)
         with self.assertRaisesRegex(ValueError, "Won't overwrite"):
             install.export_theme(install.render_theme("absolutely", self.themes), output)
         self.assertEqual((output / "userChrome.css").read_bytes(), self.arc_dark["userChrome.css"])
+
+    def test_render_embeds_the_selected_palette_in_the_pdf_viewer_scope(self):
+        for theme, accent in (("nord", b"#88c0d0"), ("github-light", b"#0969da")):
+            with self.subTest(theme=theme):
+                css = install.render_theme(theme, self.themes)["userContent.css"]
+                self.assertRegex(css, rb"(?s)@scope \(:root\[mozdisallowselectionprint\][^\n]+\{"
+                                      rb"\s*(?:/\*.*?\*/\s*)?:scope\s*\{[^}]*--fx-accent: " + accent + b";")
 
     def test_catalog_palettes_cover_every_shared_token(self):
         bundled = {"absolutely", "absolutely-light", "arc-dark", "ayu", "catppuccin", "catppuccin-light",
