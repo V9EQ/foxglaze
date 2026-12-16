@@ -13,6 +13,10 @@
                url-prefix("about:performance"),
                url-prefix("about:memory"),
                url("about:privatebrowsing"),
+               url("about:firefoxview"),
+               url("about:newprofile"),
+               url("about:editprofile"),
+               url("about:deleteprofile"),
                url("about:home"),
                url("about:newtab"),
                url-prefix("about:certerror?e=nssBadCert&"),
@@ -149,6 +153,35 @@
 
     .private :is(.text-link, #private-browsing-myths, #private-window-basics, #nova-promo-link):any-link:active {
       color: var(--link-color-active) !important;
+    }
+  }
+}
+
+/* Firefox View paints its body, cards, and row controls with separate tokens. */
+@-moz-document url("about:firefoxview") {
+  @media (forced-colors: none) and (prefers-contrast: no-preference) {
+    :root {
+      --fxview-background-color: var(--fx-canvas) !important;
+      --fxview-background-color-secondary: var(--fx-panel) !important;
+      --fxview-element-background-hover: var(--fx-hover) !important;
+      --fxview-element-background-active: var(--fx-active) !important;
+      --fxview-text-primary-color: var(--fx-text) !important;
+      --fxview-text-secondary-color: var(--fx-muted) !important;
+      --fxview-text-color-hover: var(--fx-text) !important;
+      --fxview-primary-action-background: var(--fx-link) !important;
+      --fxview-indicator-stroke-color-hover: var(--fx-divider) !important;
+      --fxviewtabrow-text-color-hover: var(--fx-text) !important;
+      --button-text-color-hover: var(--fx-text) !important;
+      --button-text-color-active: var(--fx-text) !important;
+    }
+  }
+}
+
+/* Keep the stock destructive foreground when changing the primary accent. */
+@-moz-document url("about:deleteprofile") {
+  @media (forced-colors: none) and (prefers-contrast: no-preference) {
+    :root {
+      --button-text-color-destructive: light-dark(var(--color-white), var(--color-gray-70)) !important;
     }
   }
 }
