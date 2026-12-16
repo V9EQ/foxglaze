@@ -280,6 +280,12 @@
       --promo-border-color-vibrant: var(--fx-divider) !important;
     }
 
+    /* Recolor the informational shield card, not insecure or breach warnings. */
+    #trustpanel-popup[tracking-protection="enabled"] {
+      --trustpanel-highlight-bg: var(--fx-info) !important;
+      --trustpanel-inner-border: var(--border-width) solid var(--fx-divider) !important;
+    }
+
     /* XUL context menus declare their own colors rather than inheriting them. */
     menupopup {
       --panel-background-color: var(--fx-field) !important;
