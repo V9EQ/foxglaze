@@ -1,5 +1,4 @@
-#!/usr/bin/env python3
-"""Choose, install, or remove a Firefox theme. Requires Python 3.11+."""
+"""Choose, install, or remove a Firefox theme."""
 
 from __future__ import annotations
 
@@ -13,17 +12,19 @@ import stat
 import sys
 import tempfile
 
-ROOT = Path(__file__).resolve().parent
+PACKAGE_DIR = Path(__file__).resolve().parent
 STYLESHEETS = {
     "userContent.css": ("fx-theme-content.css", "arc-dark-firefox.css", b"/* Arc Dark for Firefox's built-in pages."),
     "userChrome.css": ("fx-theme-chrome.css", "arc-dark-firefox-chrome.css", b"/* Arc Dark for the Firefox toolbar"),
 }
 PALETTE_SLOT = b"    /* THEME_PALETTE */"
 SCOPED_PALETTE_SLOT = b"    /* THEME_PALETTE :scope */"
-EXPORT_HEADER = b"/* Firefox Theme Installer: exported theme "
+EXPORT_HEADER = b"/* Foxglaze: exported theme "
+OLD_EXPORT_HEADER = b"/* Firefox Theme Installer: exported theme "
+PREF = "toolkit.legacyUserProfileCustomizations.stylesheets"
+# Keep the on-disk ownership markers stable across the project rename.
 OWNER = b"/* firefox-theme-installer: managed by install.py */\n"
 LEGACY_OWNER = b"/* arc-dark-firefox: managed by install.py */"
-PREF = "toolkit.legacyUserProfileCustomizations.stylesheets"
 CSS_START = b"/* BEGIN firefox-theme-installer */"
 CSS_END = b"/* END firefox-theme-installer */"
 JS_START = b"// BEGIN firefox-theme-installer"
@@ -36,7 +37,7 @@ FIND_PROFILE = "Open about:support in Firefox and use --profile with the Profile
 def discover_themes() -> dict[str, Path]:
     return {
         path.name: path / "palette.css"
-        for path in sorted((ROOT / "themes").iterdir())
+        for path in sorted((PACKAGE_DIR / "themes").iterdir())
         if re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", path.name) and (path / "palette.css").is_file()
     }
 
@@ -48,7 +49,7 @@ def print_themes(themes: dict[str, Path], *, numbered: bool = False) -> None:
 
 def choose_theme(themes: dict[str, Path]) -> str:
     if not sys.stdin.isatty():
-        raise ValueError("Specify a theme ID, for example: install.py install arc-dark. See the themes command.")
+        raise ValueError("Specify a theme ID, for example: foxglaze install arc-dark. See the themes command.")
     print("Available themes:")
     print_themes(themes, numbered=True)
     while True:
@@ -72,7 +73,7 @@ def render_theme(theme: str, themes: dict[str, Path]) -> dict[str, bytes]:
     header = EXPORT_HEADER + theme.encode("ascii") + b" */\n"
     styles = {}
     for entry in STYLESHEETS:
-        template = (ROOT / "shared" / entry).read_bytes()
+        template = (PACKAGE_DIR / "shared" / entry).read_bytes()
         if template.count(PALETTE_SLOT) != 1:
             raise ValueError(f"Expected one palette slot in shared/{entry}.")
         if entry == "userContent.css":
@@ -229,7 +230,8 @@ def change_profile(profile: Path, styles: dict[str, bytes] | None) -> None:
         retire_legacy = legacy.startswith(LEGACY_OWNER)
         unmanaged = strip_managed(split_preamble(css, True)[1], CSS_START, CSS_END)
         old_import, new_import = legacy_name.encode() in unmanaged, stylesheet.encode() in unmanaged
-        if install and (old_import or new_import or legacy_marker in unmanaged or EXPORT_HEADER in unmanaged):
+        has_export = EXPORT_HEADER in unmanaged or OLD_EXPORT_HEADER in unmanaged
+        if install and (old_import or new_import or legacy_marker in unmanaged or has_export):
             raise ValueError(f"An unmanaged theme copy is already in {entry}. Remove only its rules or import first.")
         if (retire_legacy and old_import) or (theme and new_import):
             raise ValueError(f"{entry} refers to a managed file outside the installer block. Remove that import first.")
@@ -247,7 +249,7 @@ def change_profile(profile: Path, styles: dict[str, bytes] | None) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(prog="foxglaze", description=__doc__)
     parser.add_argument("action", nargs="?", choices=("install", "uninstall", "list", "themes", "export"), default="install")
     parser.add_argument("theme", nargs="?", help="theme ID for install or export; run themes to list IDs")
     parser.add_argument("--profile", type=Path, help="path to the Firefox Profile Folder (not its parent)")
@@ -303,7 +305,3 @@ def main() -> int:
         print(f"Managed theme files removed from {profile}. Start Firefox to apply the change.")
         print(f"Reset {PREF} in about:config only if you do not use other custom styles.")
     return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())

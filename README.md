@@ -1,62 +1,69 @@
-# Firefox Theme Installer
+# Foxglaze
 
-Install and switch between standalone Firefox themes from one Python script. Each theme colors the tabs, toolbars, address bar, menus, sidebars, and confirmation dialogs as well as built-in pages such as Settings, Add-ons, and the private new tab. No add-ons are required. The styles do not recolor ordinary websites.
+Foxglaze is a command-line tool for installing and switching standalone Firefox themes. Each theme colors the tabs, toolbars, address bar, menus, sidebars, and confirmation dialogs as well as built-in pages such as Settings, Add-ons, and the private new tab. No add-ons are required. The styles do not recolor ordinary websites.
 
 ## Themes
 
 | Theme ID | Palette | Preview |
 | --- | --- | --- |
-| [`arc-dark`](themes/arc-dark/palette.css) | Slate gray and Arc blue | [Settings](docs/arc-dark.png) |
-| [`absolutely`](themes/absolutely/palette.css) | Coal gray and terracotta | [Settings](docs/absolutely.png) |
-| [`absolutely-light`](themes/absolutely-light/palette.css) | Warm off-white and terracotta | [Settings](docs/absolutely-light.png) |
-| [`ayu`](themes/ayu/palette.css) | Near-black and amber | [Settings](docs/ayu.png) |
-| [`catppuccin`](themes/catppuccin/palette.css) | Mocha: dark slate and mauve | [Settings](docs/catppuccin.png) |
-| [`catppuccin-light`](themes/catppuccin-light/palette.css) | Latte: pale gray and mauve | [Settings](docs/catppuccin-light.png) |
-| [`dracula`](themes/dracula/palette.css) | Deep gray-violet and bright pink | [Settings](docs/dracula.png) |
-| [`github-dark`](themes/github-dark/palette.css) | Blue-black and bright blue | [Settings](docs/github-dark.png) |
-| [`github-light`](themes/github-light/palette.css) | White, cool gray, and saturated blue | [Settings](docs/github-light.png) |
-| [`lobster`](themes/lobster/palette.css) | Deep navy and coral red | [Settings](docs/lobster.png) |
-| [`nord`](themes/nord/palette.css) | Polar blue-gray and frost blue | [Settings](docs/nord.png) |
-| [`notion`](themes/notion/palette.css) | Charcoal and muted blue | [Settings](docs/notion.png) |
-| [`notion-light`](themes/notion-light/palette.css) | White, warm gray, and muted blue | [Settings](docs/notion-light.png) |
+| [`arc-dark`](src/foxglaze/themes/arc-dark/palette.css) | Slate gray and Arc blue | [Settings](docs/arc-dark.png) |
+| [`absolutely`](src/foxglaze/themes/absolutely/palette.css) | Coal gray and terracotta | [Settings](docs/absolutely.png) |
+| [`absolutely-light`](src/foxglaze/themes/absolutely-light/palette.css) | Warm off-white and terracotta | [Settings](docs/absolutely-light.png) |
+| [`ayu`](src/foxglaze/themes/ayu/palette.css) | Near-black and amber | [Settings](docs/ayu.png) |
+| [`catppuccin`](src/foxglaze/themes/catppuccin/palette.css) | Mocha: dark slate and mauve | [Settings](docs/catppuccin.png) |
+| [`catppuccin-light`](src/foxglaze/themes/catppuccin-light/palette.css) | Latte: pale gray and mauve | [Settings](docs/catppuccin-light.png) |
+| [`dracula`](src/foxglaze/themes/dracula/palette.css) | Deep gray-violet and bright pink | [Settings](docs/dracula.png) |
+| [`github-dark`](src/foxglaze/themes/github-dark/palette.css) | Blue-black and bright blue | [Settings](docs/github-dark.png) |
+| [`github-light`](src/foxglaze/themes/github-light/palette.css) | White, cool gray, and saturated blue | [Settings](docs/github-light.png) |
+| [`lobster`](src/foxglaze/themes/lobster/palette.css) | Deep navy and coral red | [Settings](docs/lobster.png) |
+| [`nord`](src/foxglaze/themes/nord/palette.css) | Polar blue-gray and frost blue | [Settings](docs/nord.png) |
+| [`notion`](src/foxglaze/themes/notion/palette.css) | Charcoal and muted blue | [Settings](docs/notion.png) |
+| [`notion-light`](src/foxglaze/themes/notion-light/palette.css) | White, warm gray, and muted blue | [Settings](docs/notion-light.png) |
 
 The Codex-inspired themes are unofficial Firefox adaptations. Ayu, Dracula, Lobster, and Nord are dark-only in the referenced catalog.
 
 ## Install or switch themes
 
-Requires [Python 3.11+](https://www.python.org/downloads/) on Linux or Windows. No additional packages, admin rights, or network access are needed.
+Use [uv](https://docs.astral.sh/uv/getting-started/installation/) on Linux or Windows. The project uses Python 3.13 by default; uv can download it on the first run. Foxglaze has no runtime dependencies, and installing a bundled theme needs neither admin rights nor network access once Foxglaze is set up.
 
-Download and extract the repository ZIP (**Code → Download ZIP**) or clone the repository. Open a terminal in the project folder, **quit Firefox completely**, then run:
-
-| Action | Linux | Windows |
-| --- | --- | --- |
-| Choose a theme interactively | `python3 install.py` | `py -3 install.py` |
-| List themes | `python3 install.py themes` | `py -3 install.py themes` |
-| Install or switch to Absolutely | `python3 install.py install absolutely` | `py -3 install.py install absolutely` |
-| List Firefox profiles | `python3 install.py list` | `py -3 install.py list` |
-| Uninstall the managed theme | `python3 install.py uninstall` | `py -3 install.py uninstall` |
-
-If `py` is unavailable on Windows, use `python` instead. For non-interactive installs, supply the theme ID. Open Firefox again after installing, switching, or uninstalling.
-
-If the installer finds multiple profiles or misses yours, find the exact path in `about:support` → **Profile Folder** / **Profile Directory**, quit Firefox, and pass it to both install and uninstall:
+Clone the repository and enter the project folder (or download and extract the ZIP):
 
 ```bash
-python3 install.py install absolutely-light --profile "/path/to/your/firefox/profile"
+git clone https://github.com/V9EQ/foxglaze.git
+cd foxglaze
+```
+
+**Quit Firefox completely** before installing, switching, or removing a theme. Use the same commands on Linux and Windows:
+
+| Action | Command |
+| --- | --- |
+| Choose a theme interactively | `uv run foxglaze` |
+| List themes | `uv run foxglaze themes` |
+| Install or switch to Absolutely | `uv run foxglaze install absolutely` |
+| List Firefox profiles | `uv run foxglaze list` |
+| Uninstall the managed theme | `uv run foxglaze uninstall` |
+
+If you'd rather run `foxglaze` from anywhere without cloning, install the command with `uv tool install git+https://github.com/V9EQ/foxglaze.git` and omit `uv run` from the examples. If the command isn't on your PATH, run `uv tool update-shell` and reopen your terminal.
+
+For non-interactive installs, supply the theme ID. Open Firefox again after installing, switching, or uninstalling. If Foxglaze finds multiple profiles or misses yours, find the exact path in `about:support` → **Profile Folder** / **Profile Directory**, quit Firefox, and pass it to both install and uninstall:
+
+```bash
+uv run foxglaze install absolutely-light --profile "/path/to/your/firefox/profile"
 ```
 
 ```powershell
-py -3 install.py install absolutely-light --profile "C:\path\to\your\firefox\profile"
+uv run foxglaze install absolutely-light --profile "C:\path\to\your\firefox\profile"
 ```
 
 The installer writes `chrome/fx-theme-chrome.css` and `chrome/fx-theme-content.css`, adds marked imports to `userChrome.css` and `userContent.css`, and sets the stylesheet preference via a marked block in `user.js`. It leaves unrelated rules and preferences alone and does not change your active Firefox add-on theme. Use Firefox's built-in **System theme** if another theme conflicts.
 
-### Migrating from Arc Dark for Firefox
+### Migrating from Firefox Theme Installer or Arc Dark for Firefox
 
-If you used the old installer, install any theme with the new script. It replaces the old managed Arc Dark files and imports. If you copied the old CSS into your profile **by hand**, remove only that copy or its imports before using the installer. The installer will not overwrite a manual copy it recognizes.
+If you used `install.py`, run `uv run foxglaze install <theme>` to replace the managed theme in place or `uv run foxglaze uninstall` to remove it. Foxglaze also replaces managed files and imports from the older Arc Dark installer. If you copied the old CSS into your profile **by hand**, remove only that copy or its imports before using Foxglaze. It will not overwrite a manual copy it recognizes.
 
 ### Export for manual installation
 
-Run `python3 install.py export absolutely --output ./exported-theme` on Linux, or `py -3 install.py export absolutely --output ./exported-theme` on Windows. The output contains two standalone CSS files. Export refuses to overwrite existing files.
+Run `uv run foxglaze export absolutely --output ./exported-theme`. The output contains two standalone CSS files. Export refuses to overwrite existing files.
 
 1. Set `toolkit.legacyUserProfileCustomizations.stylesheets` to `true` in `about:config`.
 2. Open your profile directory via `about:support`, then quit Firefox completely.
@@ -78,9 +85,9 @@ Use `uninstall` for a managed installation. It removes the managed styles and im
 
 ## Add a palette
 
-Copy [`themes/arc-dark/palette.css`](themes/arc-dark/palette.css) to `themes/<your-theme-id>/palette.css`. Keep the `:root` rule and its custom property names; use six-digit hex values for colors. Theme IDs use lowercase letters, digits, and hyphens. The installer picks up the folder automatically and embeds its palette in the shared UI and page styles in [`shared/`](shared/).
+Copy [`src/foxglaze/themes/arc-dark/palette.css`](src/foxglaze/themes/arc-dark/palette.css) to `src/foxglaze/themes/<your-theme-id>/palette.css`. Keep the `:root` rule and its custom property names; use six-digit hex values for colors. Theme IDs use lowercase letters, digits, and hyphens. Foxglaze picks up the folder automatically and embeds its palette in the shared UI and page styles in [`src/foxglaze/shared/`](src/foxglaze/shared/).
 
-Run `python -m unittest discover -s tests -v`. When changing the shared CSS, check the tabs, address bar, app menu, settings, and an unthemed web page. Also spot-check Print (`Ctrl+P`), Library (`Ctrl+Shift+O`), Clear History (`Ctrl+Shift+Del`, then cancel), Firefox View (`about:firefoxview`), and the Picture-in-Picture settings overlay with a light and a dark palette. For PDF changes, open `about:pdf#features` directly in a new tab, reload it, and open a PDF; the viewer controls may change, but the document itself should not. Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
+Run `uv run --locked python -m unittest discover -s tests -v` to test, or `uv build` to build the source distribution and wheel. When changing the shared CSS, check the tabs, address bar, app menu, settings, and an unthemed web page. Also spot-check Print (`Ctrl+P`), Library (`Ctrl+Shift+O`), Clear History (`Ctrl+Shift+Del`, then cancel), Firefox View (`about:firefoxview`), and the Picture-in-Picture settings overlay with a light and a dark palette. For PDF changes, open `about:pdf#features` directly in a new tab, reload it, and open a PDF; the viewer controls may change, but the document itself should not. Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
 
 ## Credits and license
 

@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT. Shared Firefox UI rules; render via install.py. */
+/* SPDX-License-Identifier: MIT. Shared Firefox UI rules; render with Foxglaze. */
 /* Match certificate and common network errors explicitly, not all interstitials. */
 @-moz-document url-prefix("about:preferences"),
                url-prefix("about:settings"),

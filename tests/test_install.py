@@ -10,7 +10,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-import install
+from foxglaze import installer as install
 
 
 class InstallerTests(unittest.TestCase):
@@ -34,8 +34,8 @@ class InstallerTests(unittest.TestCase):
     def test_cli_install_and_uninstall(self):
         def run(*args):
             return subprocess.run(
-                [sys.executable, str(Path(install.__file__)), *args, "--profile", str(self.profile)],
-                capture_output=True, text=True, check=True,
+                [sys.executable, "-m", "foxglaze", *args, "--profile", str(self.profile)],
+                cwd=self.root, capture_output=True, text=True, check=True,
             )
 
         self.assertIn("installed", run("install", "arc-dark").stdout)
@@ -157,7 +157,7 @@ class InstallerTests(unittest.TestCase):
                     self.assertGreaterEqual((high + 0.05) / (low + 0.05), 4.5)
 
     def test_unknown_theme_does_not_modify_profile(self):
-        with (patch.object(sys, "argv", ["install.py", "install", "../shared", "--profile", str(self.profile)]),
+        with (patch.object(sys, "argv", ["foxglaze", "install", "../shared", "--profile", str(self.profile)]),
               contextlib.redirect_stderr(StringIO()) as error):
             self.assertEqual(install.main(), 1)
         self.assertIn("Unknown theme", error.getvalue())
@@ -194,6 +194,16 @@ class InstallerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Not managed"):
             install.change_profile(self.profile, None)
         self.assertEqual(self.theme.read_bytes(), b"/* Personal rules */\n")
+
+    def test_recognizes_exports_from_before_the_rename(self):
+        self.chrome.mkdir()
+        previous = self.arc_dark["userContent.css"].replace(install.EXPORT_HEADER, install.OLD_EXPORT_HEADER, 1)
+        self.css.write_bytes(previous)
+        with self.assertRaisesRegex(ValueError, "unmanaged theme copy"):
+            install.change_profile(self.profile, self.arc_dark)
+        self.assertEqual(self.css.read_bytes(), previous)
+        self.assertFalse(self.theme.exists())
+        self.assertFalse(self.js.exists())
 
     def test_refuses_unmanaged_toolbar_before_writing(self):
         self.chrome.mkdir()
@@ -242,7 +252,7 @@ Default={self.profile.name}
                          {self.profile: "Personal 100%", external: "Work"})
 
     def test_ambiguous_selection_is_read_only(self):
-        with (patch.object(sys, "argv", ["install.py", "install", "arc-dark"]),
+        with (patch.object(sys, "argv", ["foxglaze", "install", "arc-dark"]),
               patch.object(install, "discover_profiles", return_value={self.profile: "One", self.root: "Two"}),
               contextlib.redirect_stdout(StringIO()) as output,
               contextlib.redirect_stderr(StringIO()) as error):

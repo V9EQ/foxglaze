@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT. Shared Firefox UI rules; render via install.py. */
+/* SPDX-License-Identifier: MIT. Shared Firefox UI rules; render with Foxglaze. */
 @-moz-document url("chrome://browser/content/browser.xhtml"),
                url("chrome://global/content/commonDialog.xhtml"),
                url("chrome://global/content/selectDialog.xhtml"),
