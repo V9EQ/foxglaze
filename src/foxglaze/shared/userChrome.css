@@ -6,6 +6,8 @@
                url("chrome://global/content/pictureinpicture/player.xhtml"),
                url("chrome://browser/content/sanitize_v2.xhtml"),
                url("chrome://browser/content/migration/migration-dialog-window.html"),
+               url("chrome://mozapps/content/handling/permissionDialog.xhtml"),
+               url("chrome://mozapps/content/handling/appChooser.xhtml"),
                url("chrome://browser/content/places/places.xhtml"),
                url("chrome://browser/content/places/bookmarkProperties.xhtml"),
                url("about:profilemanager"),
@@ -83,6 +85,44 @@
 
     #SanitizeDialog {
       --button-text-color-destructive: light-dark(var(--color-white), var(--color-gray-70)) !important;
+    }
+  }
+}
+
+/* External-link prompts have separate documents and a native-styled app list. */
+@-moz-document url("chrome://mozapps/content/handling/permissionDialog.xhtml"),
+               url("chrome://mozapps/content/handling/appChooser.xhtml") {
+  @media (forced-colors: none) and (prefers-contrast: no-preference) {
+    :root {
+      --background-color-canvas: var(--fx-canvas) !important;
+      --button-border-color-disabled: var(--fx-divider) !important;
+      --button-text-color-hover: var(--fx-text) !important;
+      --button-text-color-active: var(--fx-text) !important;
+    }
+
+    #items {
+      appearance: none !important;
+      background-color: var(--fx-field) !important;
+      border-color: var(--fx-control-border) !important;
+      color: var(--fx-text) !important;
+    }
+
+    #items > richlistitem[selected] {
+      background-color: var(--fx-hover) !important;
+      color: var(--fx-text) !important;
+    }
+
+    #items:focus-visible > richlistitem[selected] {
+      outline: 1px solid var(--fx-focus);
+      outline-offset: -1px;
+    }
+
+    #items .description {
+      color: var(--fx-muted) !important;
+    }
+
+    #items > richlistitem[selected] .description {
+      color: inherit !important;
     }
   }
 }
