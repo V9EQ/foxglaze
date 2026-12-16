@@ -2,6 +2,10 @@
 @-moz-document url("chrome://browser/content/browser.xhtml"),
                url("chrome://global/content/commonDialog.xhtml"),
                url("chrome://global/content/selectDialog.xhtml"),
+               url("chrome://global/content/print.html"),
+               url("chrome://global/content/pictureinpicture/player.xhtml"),
+               url("chrome://browser/content/sanitize_v2.xhtml"),
+               url("chrome://browser/content/places/places.xhtml"),
                url("chrome://browser/content/places/bookmarkProperties.xhtml"),
                url("about:profilemanager"),
                url-prefix("chrome://browser/content/sidebar/"),
@@ -11,18 +15,23 @@
   @media (forced-colors: none) and (prefers-contrast: no-preference) {
     /* THEME_PALETTE */
     :root {
-      color-scheme: var(--fx-scheme) !important;
-      color: var(--fx-text) !important;
-      --text-color: var(--fx-text) !important;
-      --text-color-deemphasized: var(--fx-muted) !important;
+      accent-color: var(--fx-accent) !important;
       --color-accent-primary: var(--fx-accent) !important;
       --color-accent-primary-hover: var(--fx-accent-hover) !important;
       --color-accent-primary-active: var(--fx-accent-active) !important;
       --focus-outline-color: var(--fx-focus) !important;
+      --button-text-color-primary: var(--fx-on-accent) !important;
+    }
+
+    /* The PiP player keeps its dark overlay, including for light palettes. */
+    :root:not([windowtype="Toolkit:PictureInPicture"]) {
+      color-scheme: var(--fx-scheme) !important;
+      color: var(--fx-text) !important;
+      --text-color: var(--fx-text) !important;
+      --text-color-deemphasized: var(--fx-muted) !important;
       --link-color: var(--fx-link) !important;
       --border-color-interactive: var(--fx-control-border) !important;
       --button-text-color: var(--fx-text) !important;
-      --button-text-color-primary: var(--fx-on-accent) !important;
       --button-background-color-hover: var(--fx-hover) !important;
       --button-background-color-active: var(--fx-active) !important;
       --button-background-color-muted: var(--fx-field) !important;
@@ -51,6 +60,127 @@
 
     #bookmarkpropertiesdialog input[type="text"] {
       background-color: var(--fx-field) !important;
+    }
+  }
+}
+
+/* Style the print controls, not the printed page. Keep destructive buttons red. */
+@-moz-document url("chrome://global/content/print.html"),
+               url("chrome://browser/content/sanitize_v2.xhtml") {
+  @media (forced-colors: none) and (prefers-contrast: no-preference) {
+    :root {
+      background-color: var(--fx-canvas) !important;
+      --background-color-canvas: var(--fx-canvas) !important;
+      --border-color: var(--fx-divider) !important;
+      --button-background-color: var(--fx-field) !important;
+      --button-text-color-hover: var(--fx-text) !important;
+      --button-text-color-active: var(--fx-text) !important;
+    }
+
+    #SanitizeDialog {
+      --button-text-color-destructive: light-dark(var(--color-white), var(--color-gray-70)) !important;
+    }
+  }
+}
+
+/* The Library uses XUL trees and lists with system colors rather than page tokens. */
+@-moz-document url("chrome://browser/content/places/places.xhtml") {
+  @media (forced-colors: none) and (prefers-contrast: no-preference) {
+    :root {
+      --color-accent-primary-selected: var(--fx-accent) !important;
+      --text-color-accent-primary-selected: var(--fx-on-accent) !important;
+    }
+
+    :root,
+    #placesView,
+    #placeContent,
+    #downloadsListBox {
+      background-color: var(--fx-canvas) !important;
+    }
+
+    #placesToolbar,
+    #placesList {
+      background-color: var(--fx-panel) !important;
+    }
+
+    #placesToolbar {
+      color: var(--fx-text) !important;
+    }
+
+    tree,
+    #downloadsListBox {
+      border-color: var(--fx-divider) !important;
+      color: var(--fx-text) !important;
+    }
+
+    #downloadsListBox > richlistitem[selected] {
+      background-color: var(--fx-hover) !important;
+      color: var(--fx-text) !important;
+    }
+
+    #downloadsListBox:focus > richlistitem[selected] {
+      background-color: var(--fx-accent) !important;
+      color: var(--fx-on-accent) !important;
+    }
+
+    treechildren::-moz-tree-row(multicol, odd) {
+      background-color: var(--fx-panel) !important;
+    }
+
+    treechildren::-moz-tree-row(hover),
+    treechildren::-moz-tree-row(selected) {
+      background-color: var(--fx-hover) !important;
+    }
+
+    treechildren::-moz-tree-cell-text(selected),
+    treechildren::-moz-tree-image(selected),
+    treechildren::-moz-tree-twisty(selected) {
+      color: var(--fx-text) !important;
+    }
+
+    treechildren::-moz-tree-row(selected, focus) {
+      background-color: var(--fx-accent) !important;
+    }
+
+    treechildren::-moz-tree-cell-text(selected, focus),
+    treechildren::-moz-tree-image(selected, focus),
+    treechildren::-moz-tree-twisty(selected, focus) {
+      color: var(--fx-on-accent) !important;
+    }
+
+    treechildren::-moz-tree-row(current, focus) {
+      outline-color: var(--fx-focus) !important;
+    }
+
+    treechildren::-moz-tree-row(selected, current, focus) {
+      outline-color: var(--fx-on-accent) !important;
+    }
+
+    treechildren::-moz-tree-cell-text(primary, dropOn) {
+      background-color: var(--fx-accent) !important;
+      color: var(--fx-on-accent) !important;
+    }
+
+    treechildren::-moz-tree-drop-feedback {
+      background-color: var(--fx-accent) !important;
+    }
+  }
+}
+
+@-moz-document url("chrome://global/content/pictureinpicture/player.xhtml") {
+  @media (forced-colors: none) and (prefers-contrast: no-preference) {
+    :root {
+      --focus-outline-color: color-mix(in srgb, var(--fx-focus) 55%, white) !important;
+      --fx-pip-overlay-accent: color-mix(in srgb, var(--fx-accent) 55%, white);
+    }
+
+    /* The playback rate sits on a fixed dark surface even with light palettes. */
+    #playback-rate-value {
+      color: var(--fx-pip-overlay-accent) !important;
+    }
+
+    #playback-rate-slider::-moz-range-progress {
+      background-color: var(--fx-pip-overlay-accent) !important;
     }
   }
 }
