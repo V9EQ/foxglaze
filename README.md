@@ -80,7 +80,7 @@ Use `uninstall` for a managed installation. It removes the managed styles and im
 
 Copy [`themes/arc-dark/palette.css`](themes/arc-dark/palette.css) to `themes/<your-theme-id>/palette.css`. Keep the `:root` rule and its custom property names; use six-digit hex values for colors. Theme IDs use lowercase letters, digits, and hyphens. The installer picks up the folder automatically and embeds its palette in the shared UI and page styles in [`shared/`](shared/).
 
-Run `python -m unittest discover -s tests -v`. When changing the shared CSS, check the tabs, address bar, app menu, settings, and an unthemed web page. Also spot-check Print (`Ctrl+P`), Library (`Ctrl+Shift+O`), Clear History (`Ctrl+Shift+Del`, then cancel), Firefox View (`about:firefoxview`), and the Picture-in-Picture settings overlay with a light and a dark palette. For PDF changes, check `about:pdf#features` and open a PDF; the viewer controls may change, but the document itself should not. Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
+Run `python -m unittest discover -s tests -v`. When changing the shared CSS, check the tabs, address bar, app menu, settings, and an unthemed web page. Also spot-check Print (`Ctrl+P`), Library (`Ctrl+Shift+O`), Clear History (`Ctrl+Shift+Del`, then cancel), Firefox View (`about:firefoxview`), and the Picture-in-Picture settings overlay with a light and a dark palette. For PDF changes, open `about:pdf#features` directly in a new tab, reload it, and open a PDF; the viewer controls may change, but the document itself should not. Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
 
 ## Credits and license
 

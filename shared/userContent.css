@@ -15,6 +15,7 @@
                url("about:privatebrowsing"),
                url("about:firefoxview"),
                url("about:pdf"),
+               url-prefix("about:pdf#"),
                url("about:newprofile"),
                url("about:editprofile"),
                url("about:deleteprofile"),
